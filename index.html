@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nihongo Quest - Belajar Hiragana, Katakana, Kanji N5 & Kotoba by Rendy Studio</title>
+    <style>
+        :root {
+            --primary: #ff6b81;
+            --primary-hover: #ff4757;
+            --secondary: #70a1ff;
+            --dark: #2f3542;
+            --light: #f1f2f6;
+            --card-bg: #ffffff;
+            --success: #2ed573;
+            --danger: #ff4757;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #ff7f50);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header .author {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 0.4rem;
+            font-weight: 500;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+            flex: 1;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid Kana Card */
+        .kana-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .kana-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.2rem 0.5rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .kana-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
+        }
+
+        .kana-char {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .kana-romaji {
+            color: #747d8c;
+            margin-top: 0.3rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Grid Kotoba & Kanji Card */
+        .kotoba-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .kotoba-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .kotoba-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+
+        .kotoba-kanji {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .kotoba-kana {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin: 0.2rem 0;
+            font-weight: 600;
+        }
+
+        .kotoba-romaji {
+            color: #747d8c;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .kotoba-meaning {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed #dfe4ea;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        /* Section Title */
+        .section-title {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        /* Kuis Section */
+        .quiz-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quiz-option-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .quiz-char {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 1.5rem 0;
+            color: var(--primary);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .opt-btn {
+            padding: 1rem;
+            font-size: 1rem;
+            border: 2px solid #dfe4ea;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .opt-btn:hover {
+            border-color: var(--secondary);
+            background: #f1f2f6;
+        }
+
+        .opt-btn.correct {
+            background-color: var(--success) !important;
+            color: white;
+            border-color: var(--success);
+        }
+
+        .opt-btn.wrong {
+            background-color: var(--danger) !important;
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .quiz-score {
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            font-weight: bold;
+        }
+
+        .btn-restart {
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-restart:hover {
+            background: var(--primary-hover);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--dark);
+            color: white;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌸 Nihongo Quest</h1>
+        <p>Belajar Hiragana, Katakana, Kanji N5 & Kotoba Bab 1 dengan Mudah</p>
+        <p class="author">Karya: <strong>Rendy Studio</strong></p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('hiragana', event)">Hiragana</button>
+        <button class="nav-btn" onclick="switchTab('katakana', event)">Katakana</button>
+        <button class="nav-btn" onclick="switchTab('kanji', event)">Kanji N5</button>
+        <button class="nav-btn" onclick="switchTab('kotoba', event)">Kotoba Bab 1</button>
+        <button class="nav-btn" onclick="switchTab('quiz', event)">Kuis Interaktif</button>
+    </nav>
+
+    <container>
+        <!-- TAB HIRAGANA -->
+        <div id="hiragana" class="tab-content active">
+            <h2 class="section-title">Huruf Dasar Hiragana (50 Bunyi Utama)</h2>
+            <p>Klik kartu untuk mendengarkan pelafalan huruf!</p>
+            <div class="kana-grid" id="hiragana-grid"></div>
+        </div>
+
+        <!-- TAB KATAKANA -->
+        <div id="katakana" class="tab-content">
+            <h2 class="section-title">Huruf Dasar Katakana (Untuk Kata Serapan)</h2>
+            <p>Klik kartu untuk mendengarkan pelafalan huruf!</p>
+            <div class="kana-grid" id="katakana-grid"></div>
+        </div>
+
+        <!-- TAB KANJI N5 -->
+        <div id="kanji" class="tab-content">
+            <h2 class="section-title">Huruf Kanji N5 (Dasar)</h2>
+            <p>Klik kartu untuk mendengarkan cara baca huruf Kanji!</p>
+            <div class="kotoba-grid" id="kanji-grid"></div>
+        </div>
+
+        <!-- TAB KOTOBA BAB 1 -->
+        <div id="kotoba" class="tab-content">
+            <h2 class="section-title">Kotoba (Kosakata) Bab 1 - Minna no Nihongo</h2>
+            <p>Klik kartu kosakata untuk mendengarkan cara pengucapannya!</p>
+            <div class="kotoba-grid" id="kotoba-grid"></div>
+        </div>
+
+        <!-- TAB KUIS -->
+        <div id="quiz" class="tab-content">
+            <div class="quiz-container">
+                <h2 class="section-title">Uji Kemampuanmu</h2>
+                
+                <div class="quiz-option-group">
+                    <label>
+                        <input type="radio" name="quizType" value="hiragana" checked onchange="initQuiz()"> Hiragana
+                    </label>
+                    <label>
+                        <input type="radio" name="quizType" value="katakana" onchange="initQuiz()"> Katakana
+                    </label>
+                    <label>
+                        <input type="radio" name="quizType" value="kanji" onchange="initQuiz()"> Kanji N5
+                    </label>
+                    <label>
+                        <input type="radio" name="quizType" value="kotoba" onchange="initQuiz()"> Kotoba Bab 1
+                    </label>
+                </div>
+
+                <div id="quiz-box">
+                    <p id="quiz-instruction">Pilih Romaji yang tepat untuk huruf ini:</p>
+                    <div class="quiz-char" id="quiz-target-char">-</div>
+                    <div class="options-grid" id="options-container"></div>
+                    <div class="quiz-score">Skor: <span id="score-val">0</span></div>
+                </div>
+
+                <button class="btn-restart" onclick="initQuiz()">Acak Ulang Kuis</button>
+            </div>
+        </div>
+    </container>
+
+    <footer>
+        <p>&copy; 2026 Nihongo Quest by <strong>Rendy Studio</strong> - Belajar Bahasa Jepang Interaktif</p>
+    </footer>
+
+    <script>
+        // Data Huruf Dasar (Goyūon)
+        const kanaData = [
+            { h: 'あ', k: 'ア', r: 'a' }, { h: 'い', k: 'イ', r: 'i' }, { h: 'う', k: 'ウ', r: 'u' }, { h: 'え', k: 'エ', r: 'e' }, { h: 'お', k: 'オ', r: 'o' },
+            { h: 'か', k: 'カ', r: 'ka' }, { h: 'き', k: 'キ', r: 'ki' }, { h: 'く', k: 'ク', r: 'ku' }, { h: 'け', k: 'ケ', r: 'ke' }, { h: 'こ', k: 'コ', r: 'ko' },
+            { h: 'さ', k: 'サ', r: 'sa' }, { h: 'し', k: 'シ', r: 'shi' }, { h: 'す', k: 'ス', r: 'su' }, { h: 'せ', k: 'セ', r: 'se' }, { h: 'そ', k: 'ソ', r: 'so' },
+            { h: 'た', k: 'タ', r: 'ta' }, { h: 'ち', k: 'チ', r: 'chi' }, { h: 'つ', k: 'ツ', r: 'tsu' }, { h: 'て', k: 'テ', r: 'te' }, { h: 'と', k: 'ト', r: 'to' },
+            { h: 'な', k: 'ナ', r: 'na' }, { h: 'に', k: 'ニ', r: 'ni' }, { h: 'ぬ', k: 'ヌ', r: 'nu' }, { h: 'ね', k: 'ネ', r: 'ne' }, { h: 'の', k: 'ノ', r: 'no' },
+            { h: 'は', k: 'ハ', r: 'ha' }, { h: 'ひ', k: 'ヒ', r: 'hi' }, { h: 'ふ', k: 'フ', r: 'fu' }, { h: 'へ', k: 'ヘ', r: 'he' }, { h: 'ほ', k: 'ホ', r: 'ho' },
+            { h: 'ま', k: 'マ', r: 'ma' }, { h: 'み', k: 'ミ', r: 'mi' }, { h: 'む', k: 'ム', r: 'mu' }, { h: 'め', k: 'メ', r: 'me' }, { h: 'も', k: 'モ', r: 'mo' },
+            { h: 'や', k: 'ヤ', r: 'ya' }, { h: '', k: '', r: '' }, { h: 'ゆ', k: 'ユ', r: 'yu' }, { h: '', k: '', r: '' }, { h: 'よ', k: 'ヨ', r: 'yo' },
+            { h: 'ら', k: 'ラ', r: 'ra' }, { h: 'り', k: 'リ', r: 'ri' }, { h: 'る', k: 'ル', r: 'ru' }, { h: 'れ', k: 'レ', r: 're' }, { h: 'ろ', k: 'ロ', r: 'ro' },
+            { h: 'わ', k: 'ワ', r: 'wa' }, { h: '', k: '', r: '' }, { h: '', k: '', r: '' }, { h: '', k: '', r: '' }, { h: 'を', k: 'ヲ', r: 'wo' },
+            { h: 'ん', k: 'ン', r: 'n' }
+        ];
+
+        // Data Kanji N5
+        const kanjiData = [
+            { kanji: '一', kana: 'いち', romaji: 'ichi', meaning: 'Satu' },
+            { kanji: '二', kana: 'に', romaji: 'ni', meaning: 'Dua' },
+            { kanji: '三', kana: 'さん', romaji: 'san', meaning: 'Tiga' },
+            { kanji: '四', kana: 'よん / し', romaji: 'yon / shi', meaning: 'Empat' },
+            { kanji: '五', kana: 'ご', romaji: 'go', meaning: 'Lima' },
+            { kanji: '六', kana: 'ろく', romaji: 'roku', meaning: 'Enam' },
+            { kanji: '七', kana: 'なな / しち', romaji: 'nana / shichi', meaning: 'Tujuh' },
+            { kanji: '八', kana: 'はち', romaji: 'hachi', meaning: 'Delapan' },
+            { kanji: '九', kana: 'きゅう / く', romaji: 'kyuu / ku', meaning: 'Sembilan' },
+            { kanji: '十', kana: 'じゅう', romaji: 'juu', meaning: 'Sepuluh' },
+            { kanji: '百', kana: 'ひゃく', romaji: 'hyaku', meaning: 'Ratus' },
+            { kanji: '千', kana: 'せん', romaji: 'sen', meaning: 'Ribu' },
+            { kanji: '万', kana: 'まん', romaji: 'man', meaning: 'Puluh Ribu' },
+            { kanji: '円', kana: 'えん', romaji: 'en', meaning: 'Yen / Lingkaran' },
+            { kanji: '日', kana: 'ひ / にち', romaji: 'hi / nichi', meaning: 'Hari / Matahari' },
+            { kanji: '月', kana: 'つき / げつ', romaji: 'tsuki / getsu', meaning: 'Bulan' },
+            { kanji: '火', kana: 'ひ / か', romaji: 'hi / ka', meaning: 'Api' },
+            { kanji: '水', kana: 'みず / すい', romaji: 'mizu / sui', meaning: 'Air' },
+            { kanji: '木', kana: 'き / もく', romaji: 'ki / moku', meaning: 'Pohon / Kayu' },
+            { kanji: '金', kana: 'かね / きん', romaji: 'kane / kin', meaning: 'Umas / Uang' },
+            { kanji: '土', kana: 'つち / ど', romaji: 'tsuchi / do', meaning: 'Tanah' },
+            { kanji: '人', kana: 'ひと / じん', romaji: 'hito / jin', meaning: 'Orang' },
+            { kanji: '山', kana: 'やま / さん', romaji: 'yama / san', meaning: 'Gunung' },
+            { kanji: '川', kana: 'かわ', romaji: 'kawa', meaning: 'Sungai' },
+            { kanji: '田', kana: 'た', romaji: 'ta', meaning: 'Sawah' }
+        ];
+
+        // Data Kotoba (Kosakata) Bab 1
+        const kotobaData = [
+            { kanji: '私', kana: 'わたし', romaji: 'watashi', meaning: 'Saya' },
+            { kanji: '私達', kana: 'わたしたち', romaji: 'watashitachi', meaning: 'Kami / Kita' },
+            { kanji: 'あなた', kana: 'あなた', romaji: 'anata', meaning: 'Anda / Kamu' },
+            { kanji: 'あの人', kana: 'あのひと', romaji: 'ano hito', meaning: 'Orang itu' },
+            { kanji: 'あの方', kana: 'あのかた', romaji: 'ano kata', meaning: 'Beliau (Sopan)' },
+            { kanji: '皆さん', kana: 'みなさん', romaji: 'minasan', meaning: 'Hadirin / Anda sekalian' },
+            { kanji: '先生', kana: 'せんせい', romaji: 'sensei', meaning: 'Guru / Dosen' },
+            { kanji: '教師', kana: 'きょうし', romaji: 'kyoushi', meaning: 'Pengajar (Profesi)' },
+            { kanji: '学生', kana: 'がくせい', romaji: 'gakusei', meaning: 'Mahasiswa / Pelajar' },
+            { kanji: '会社員', kana: 'かいしゃいん', romaji: 'kaishain', meaning: 'Karyawan Perusahaan' },
+            { kanji: '社員', kana: 'しゃいん', romaji: 'shain', meaning: 'Karyawan (PT X)' },
+            { kanji: '銀行員', kana: 'ぎんこういん', romaji: 'ginkouin', meaning: 'Pegawai Bank' },
+            { kanji: '医者', kana: 'いしゃ', romaji: 'isha', meaning: 'Dokter' },
+            { kanji: '研究者', kana: 'けんきゅうしゃ', romaji: 'kenkyuusha', meaning: 'Peneliti' },
+            { kanji: '大学', kana: 'だいがく', romaji: 'daigaku', meaning: 'Universitas' },
+            { kanji: '病院', kana: 'びょういん', romaji: 'byouin', meaning: 'Rumah Sakit' },
+            { kanji: '電気', kana: 'でんき', romaji: 'denki', meaning: 'Listrik / Lampu' },
+            { kanji: '誰', kana: 'だれ', romaji: 'dare', meaning: 'Siapa' },
+            { kanji: 'どなた', kana: 'どなた', romaji: 'donata', meaning: 'Siapa (Sopan)' },
+            { kanji: '歳', kana: '―さい', romaji: '-sai', meaning: 'Umur ... tahun' },
+            { kanji: '何歳', kana: 'なんさい', romaji: 'nansai', meaning: 'Berapa umur' },
+            { kanji: 'はい', kana: 'はい', romaji: 'hai', meaning: 'Ya' },
+            { kanji: 'いいえ', kana: 'いいえ', romaji: 'iie', meaning: 'Tidak / Bukan' },
+            { kanji: '初めまして', kana: 'はじめまして', romaji: 'hajimemashite', meaning: 'Salam kenal (Awal)' },
+            { kanji: 'どうぞよろしく', kana: 'どうぞよろしく', romaji: 'douzo yoroshiku', meaning: 'Senang berkenalan' }
+        ];
+
+        // Navigasi Tab
+        function switchTab(tabId, e) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            if (e && e.currentTarget) {
+                e.currentTarget.classList.add('active');
+            }
+
+            if(tabId === 'quiz') initQuiz();
+        }
+
+        // Fitur Text-to-Speech (Suara Pelafalan)
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ja-JP';
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Render Kartu Hiragana / Katakana / Kanji N5 / Kotoba
+        function renderCards() {
+            const hGrid = document.getElementById('hiragana-grid');
+            const kGrid = document.getElementById('katakana-grid');
+            const kjGrid = document.getElementById('kanji-grid');
+            const ktGrid = document.getElementById('kotoba-grid');
+
+            // Render Kana
+            kanaData.forEach(item => {
+                if (item.r !== '') {
+                    // Hiragana Card
+                    const hCard = document.createElement('div');
+                    hCard.className = 'kana-card';
+                    hCard.onclick = () => speak(item.h);
+                    hCard.innerHTML = `<div class="kana-char">${item.h}</div><div class="kana-romaji">${item.r}</div>`;
+                    hGrid.appendChild(hCard);
+
+                    // Katakana Card
+                    const kCard = document.createElement('div');
+                    kCard.className = 'kana-card';
+                    kCard.onclick = () => speak(item.k);
+                    kCard.innerHTML = `<div class="kana-char">${item.k}</div><div class="kana-romaji">${item.r}</div>`;
+                    kGrid.appendChild(kCard);
+                }
+            });
+
+            // Render Kanji N5
+            kanjiData.forEach(item => {
+                const kjCard = document.createElement('div');
+                kjCard.className = 'kotoba-card';
+                kjCard.onclick = () => speak(item.kana.split(' / ')[0]);
+                kjCard.innerHTML = `
+                    <div class="kotoba-kanji">${item.kanji}</div>
+                    <div class="kotoba-kana">${item.kana}</div>
+                    <div class="kotoba-romaji">${item.romaji}</div>
+                    <div class="kotoba-meaning">${item.meaning}</div>
+                `;
+                kjGrid.appendChild(kjCard);
+            });
+
+            // Render Kotoba
+            kotobaData.forEach(item => {
+                const ktCard = document.createElement('div');
+                ktCard.className = 'kotoba-card';
+                ktCard.onclick = () => speak(item.kana);
+                ktCard.innerHTML = `
+                    <div class="kotoba-kanji">${item.kanji}</div>
+                    <div class="kotoba-kana">${item.kana}</div>
+                    <div class="kotoba-romaji">${item.romaji}</div>
+                    <div class="kotoba-meaning">${item.meaning}</div>
+                `;
+                ktGrid.appendChild(ktCard);
+            });
+        }
+
+        // Logika Kuis Interaktif
+        let currentCorrectAnswer = "";
+        let score = 0;
+
+        function initQuiz() {
+            const quizType = document.querySelector('input[name="quizType"]:checked').value;
+            const instructionEl = document.getElementById('quiz-instruction');
+            const targetCharEl = document.getElementById('quiz-target-char');
+            const optionsContainer = document.getElementById('options-container');
+
+            let options = [];
+
+            if (quizType === 'kotoba') {
+                instructionEl.innerText = "Pilih arti bahasa Indonesia yang tepat:";
+                const target = kotobaData[Math.floor(Math.random() * kotobaData.length)];
+                currentCorrectAnswer = target.meaning;
+                targetCharEl.innerText = `${target.kanji} (${target.kana})`;
+
+                options = [target.meaning];
+                while (options.length < 4) {
+                    const randomItem = kotobaData[Math.floor(Math.random() * kotobaData.length)].meaning;
+                    if (!options.includes(randomItem)) {
+                        options.push(randomItem);
+                    }
+                }
+            } else if (quizType === 'kanji') {
+                instructionEl.innerText = "Pilih arti bahasa Indonesia yang tepat:";
+                const target = kanjiData[Math.floor(Math.random() * kanjiData.length)];
+                currentCorrectAnswer = target.meaning;
+                targetCharEl.innerText = `${target.kanji} (${target.kana})`;
+
+                options = [target.meaning];
+                while (options.length < 4) {
+                    const randomItem = kanjiData[Math.floor(Math.random() * kanjiData.length)].meaning;
+                    if (!options.includes(randomItem)) {
+                        options.push(randomItem);
+                    }
+                }
+            } else {
+                instructionEl.innerText = "Pilih Romaji yang tepat untuk huruf ini:";
+                const validData = kanaData.filter(item => item.r !== '');
+                const target = validData[Math.floor(Math.random() * validData.length)];
+                currentCorrectAnswer = target.r;
+
+                targetCharEl.innerText = quizType === 'hiragana' ? target.h : target.k;
+
+                options = [target.r];
+                while (options.length < 4) {
+                    const randomItem = validData[Math.floor(Math.random() * validData.length)].r;
+                    if (!options.includes(randomItem)) {
+                        options.push(randomItem);
+                    }
+                }
+            }
+
+            // Acak posisi pilihan
+            options.sort(() => Math.random() - 0.5);
+
+            // Render tombol pilihan
+            optionsContainer.innerHTML = '';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(btn, opt, quizType);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedBtn, selectedValue, quizType) {
+            const allBtns = document.querySelectorAll('.opt-btn');
+            allBtns.forEach(btn => btn.disabled = true); // kunci tombol sementara
+
+            if (selectedValue === currentCorrectAnswer) {
+                selectedBtn.classList.add('correct');
+                score += 10;
+                document.getElementById('score-val').innerText = score;
+                
+                // Pelafalan suara jika jawaban benar
+                const targetText = document.getElementById('quiz-target-char').innerText.split(' ')[0];
+                speak(targetText);
+            } else {
+                selectedBtn.classList.add('wrong');
+                allBtns.forEach(btn => {
+                    if (btn.innerText === currentCorrectAnswer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            // Lanjut ke soal berikutnya secara otomatis setelah 1.2 detik
+            setTimeout(() => {
+                initQuiz();
+            }, 1200);
+        }
+
+        // Jalankan saat halaman dimuat
+        renderCards();
+    </script>
+</body>
+</html>
